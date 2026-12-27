@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="TEMPORA is a beautiful temperature converter for Celsius, Fahrenheit and Kelvin.">
+
+    <title>TEMPORA | Temperature Converter</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Decorations -->
+    <div class="ambient ambient-orange"></div>
+    <div class="ambient ambient-blue"></div>
+    <div class="ambient ambient-purple"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#" class="brand">
+                <span class="brand-symbol">T°</span>
+                <span class="brand-name">TEMPORA</span>
+            </a>
+
+            <div class="nav-status">
+                <span class="status-dot"></span>
+                TEMPERATURE CONVERTER
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-label">
+                <span class="sparkle">✦</span>
+                SMART TEMPERATURE CONVERSION
+            </div>
+
+            <h1>
+                Feel Every<br>
+                <span class="gradient-text">Degree.</span>
+            </h1>
+
+            <p class="hero-description">
+                From freezing cold to blazing heat, convert temperatures
+                between Celsius, Fahrenheit and Kelvin in seconds.
+            </p>
+
+            <a href="#converter" class="hero-link">
+                Explore Converter
+                <span>↓</span>
+            </a>
+
+            <div class="temperature-decoration">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit-center">°</div>
+                <span class="orbit-label orbit-label-one">HOT</span>
+                <span class="orbit-label orbit-label-two">COLD</span>
+            </div>
+
+        </section>
+
+        <!-- Converter Section -->
+        <section class="converter-section" id="converter">
+
+            <div class="section-heading">
+                <span class="section-kicker">THE CONVERTER</span>
+                <h2>Convert with <span>confidence.</span></h2>
+                <p>Enter a value, choose your temperature unit and get all three results.</p>
+            </div>
+
+            <div class="converter-card">
+
+                <div class="converter-top">
+                    <div>
+                        <span class="card-overline">TEMPERATURE TOOL</span>
+                        <h3>Let's calculate.</h3>
+                    </div>
+
+                    <div class="calculator-icon">✳</div>
+                </div>
+
+                <!-- Input -->
+                <div class="input-section">
+
+                    <label for="temperature">Enter Temperature</label>
+
+                    <div class="input-row">
+
+                        <div class="temperature-input-wrap">
+                            <input
+                                type="number"
+                                id="temperature"
+                                placeholder="Enter a value"
+                                step="any"
+                                autocomplete="off"
+                            >
+                            <span class="input-symbol">°</span>
+                        </div>
+
+                        <div class="unit-select-wrap">
+                            <label class="visually-hidden" for="unit">
+                                Select temperature unit
+                            </label>
+
+                            <select id="unit">
+                                <option value="C">Celsius °C</option>
+                                <option value="F">Fahrenheit °F</option>
+                                <option value="K">Kelvin K</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <p class="input-hint">
+                        Choose the unit of the temperature you enter.
+                    </p>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+
+                    <button type="button" id="convertButton" class="convert-button">
+                        <span>Convert Temperature</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <button type="button" id="resetButton" class="reset-button">
+                        ↻ Reset
+                    </button>
+
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message" role="alert" aria-live="polite"></div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">🌡️</div>
+                    <h4>Your results will appear here</h4>
+                    <p>Enter a temperature above and press Convert.</p>
+                </div>
+
+                <!-- Results -->
+                <div id="resultsSection" class="results-section" aria-live="polite">
+
+                    <div class="results-heading">
+                        <div>
+                            <span class="card-overline">CONVERSION RESULTS</span>
+                            <h3>Here is your temperature.</h3>
+                        </div>
+                        <span class="success-mark">✓</span>
+                    </div>
+
+                    <div class="results-grid">
+
+                        <div class="result-card celsius-card">
+                            <div class="result-icon">☀</div>
+                            <span class="result-unit">CELSIUS</span>
+                            <strong id="celsiusResult">--</strong>
+                            <span class="result-description">Celsius scale</span>
+                        </div>
+
+                        <div class="result-card fahrenheit-card">
+                            <div class="result-icon">❄</div>
+                            <span class="result-unit">FAHRENHEIT</span>
+                            <strong id="fahrenheitResult">--</strong>
+                            <span class="result-description">Fahrenheit scale</span>
+                        </div>
+
+                        <div class="result-card kelvin-card">
+                            <div class="result-icon">✦</div>
+                            <span class="result-unit">KELVIN</span>
+                            <strong id="kelvinResult">--</strong>
+                            <span class="result-description">Absolute temperature</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Temperature Scale Section -->
+        <section class="scales-section">
+
+            <div class="section-heading">
+                <span class="section-kicker">KNOW YOUR SCALES</span>
+                <h2>Three scales. <span>One universe.</span></h2>
+                <p>Learn a little about the temperature units you use.</p>
+            </div>
+
+            <div class="scales-grid">
+
+                <article class="scale-card scale-celsius">
+                    <div class="scale-card-top">
+                        <span class="scale-symbol">°C</span>
+                        <span class="scale-tag">COMMON SCALE</span>
+                    </div>
+
+                    <h3>Celsius</h3>
+
+                    <p>
+                        Commonly used around the world for everyday
+                        temperature measurements.
+                    </p>
+
+                    <div class="scale-fact">
+                        <span>Water freezes</span>
+                        <strong>0°C</strong>
+                    </div>
+
+                    <div class="scale-fact">
+                        <span>Water boils</span>
+                        <strong>100°C</strong>
+                    </div>
+                </article>
+
+                <article class="scale-card scale-fahrenheit">
+                    <div class="scale-card-top">
+                        <span class="scale-symbol">°F</span>
+                        <span class="scale-tag">WEATHER SCALE</span>
+                    </div>
+
+                    <h3>Fahrenheit</h3>
+
+                    <p>
+                        Frequently used for weather reports and
+                        daily temperatures in the United States.
+                    </p>
+
+                    <div class="scale-fact">
+                        <span>Water freezes</span>
+                        <strong>32°F</strong>
+                    </div>
+
+                    <div class="scale-fact">
+                        <span>Water boils</span>
+                        <strong>212°F</strong>
+                    </div>
+                </article>
+
+                <article class="scale-card scale-kelvin">
+                    <div class="scale-card-top">
+                        <span class="scale-symbol">K</span>
+                        <span class="scale-tag">SCIENCE SCALE</span>
+                    </div>
+
+                    <h3>Kelvin</h3>
+
+                    <p>
+                        An absolute temperature scale widely used
+                        in scientific calculations and physics.
+                    </p>
+
+                    <div class="scale-fact">
+                        <span>Water freezes</span>
+                        <strong>273.15 K</strong>
+                    </div>
+
+                    <div class="scale-fact">
+                        <span>Water boils</span>
+                        <strong>373.15 K</strong>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Formula Section -->
+        <section class="formula-section">
+
+            <div class="section-heading">
+                <span class="section-kicker">THE SCIENCE BEHIND IT</span>
+                <h2>Simple <span>formulas.</span></h2>
+                <p>Understand how each temperature conversion works.</p>
+            </div>
+
+            <div class="formula-box">
+
+                <div class="formula-item">
+                    <span class="formula-name">Celsius to Fahrenheit</span>
+                    <code>(°C × 9/5) + 32</code>
+                </div>
+
+                <div class="formula-item">
+                    <span class="formula-name">Fahrenheit to Celsius</span>
+                    <code>(°F − 32) × 5/9</code>
+                </div>
+
+                <div class="formula-item">
+                    <span class="formula-name">Celsius to Kelvin</span>
+                    <code>°C + 273.15</code>
+                </div>
+
+                <div class="formula-item">
+                    <span class="formula-name">Kelvin to Celsius</span>
+                    <code>K − 273.15</code>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Absolute Zero Section -->
+        <section class="absolute-zero-section">
+
+            <div class="absolute-zero-card">
+
+                <div class="absolute-icon">❄</div>
+
+                <div class="absolute-content">
+                    <span class="card-overline">A SCIENTIFIC FACT</span>
+
+                    <h2>The mystery of <span>absolute zero.</span></h2>
+
+                    <p>
+                        Absolute zero is the lowest possible thermodynamic
+                        temperature. It is equal to 0 Kelvin,
+                        −273.15°C and −459.67°F.
+                    </p>
+                </div>
+
+                <div class="absolute-value">
+                    <strong>0 K</strong>
+                    <span>ABSOLUTE ZERO</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="#" class="footer-brand">TEMPORA<span>.</span></a>
+
+        <p>Designed to make temperature conversion simple.</p>
+
+        <div class="footer-line"></div>
+
+        <p class="copyright">
+            © 2026 TEMPORA | Created by Santhosh A
+        </p>
+
+        <p class="internship-label">
+            OASIS INFOBYTE · WEB DEVELOPMENT & DESIGNING · LEVEL 1 · TASK 3
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
